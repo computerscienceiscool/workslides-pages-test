@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Workshop Title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remark/0.14.0/remark.min.css">
+  <style>
+    pre {
+      font-size: 12px;
+      scrollbar-width: auto;
+      background: #f5f5f5;
+      padding: 6px;
+      display: block;
+      max-height: 300px;
+      overflow-y: auto;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+
+    .footnote {
+    position: absolute;
+    bottom: 20px;
+    width: 87%;
+    text-align: left;
+    font-size: 0.75em;
+    color: #666;
+    }
+
+     
+    @media print {
+	   
+      @page { size: 16in 9in; margin: 0.1in; }
+      body.print-pdf .remark-slide-container {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      body.print-pdf .remark-slide-container:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      body.print-pdf .remark-slide-scaler {
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: scale(1.46) !important;
+        transform-origin: top left !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <textarea id="source" style="display:none;">class: center, middle
+
+# Workshop Title
+
+**Subtitle: A slide deck template powered by Remark.js and Go**
+
+Author: Your Name
+
+*CSWG Workshop June 10 2025*
+
+[http://ciwg.github.io/workshop-YYYY-MM-DD-template/](http://ciwg.github.io/workshop-YYYY-MM-DD-template/)
+
+For additional materials visit the repo on [Github](https://github.com/ciwg/workshop-YYYY-MM-DD-template/)
+
+---
+
+## Outline
+
+1. Quick Start
+2. Setting up Github Pages
+3. How it works
+4. Code Example
+5. Table Example
+
+---
+
+## Quick Start
+
+**Copy this template**
+1. Visit the [workshop template](https://github.com/ciwg/workshop-YYYY-MM-DD-template/), and click &#34;Use this template&#34;. &lt;br&gt;
+![:img Template Button, 30%](https://docs.github.com/assets/cb-76823/mw-1440/images/help/repository/use-this-template-button.webp)
+2. Make sure **Owner** is set to &#34;ciwg&#34; - *This makes sure you still retain access to &#39;Github Pages&#39; Settings later.*
+3. Name your repository following **&#39;workshop-YYYY-MM-DD-workshop-name&#39;** format.
+
+**Modify the content**
+1. Clone the repo to your local machine.
+3. Edit `README.md` to create the content of your workshop.
+4. In your terminal, run `make` to generate and host `index.html`
+5. Open http://localhost:8192 to view your slides.
+
+---
+
+## How it Works
+
+.center[![:img How it works, 100%](images/How-it-works.svg)]
+
+**NOTE:** Sometimes the browser caches too aggressively &amp; recent changes won&#39;t displayed. Use **`Ctrl&#43;Shift&#43;R`** (or `Cmd&#43;Shift&#43;R` on Mac) to complete a &#39;hard refresh&#39; of your browser tab.
+
+---
+
+## Setting up Github Pages
+
+1. Push to GitHub
+2. Go to Settings &gt; Pages
+3. Select source: main branch, / (root)
+4. Your slides will be live at:
+&#39;https://ciwg.github.io/your-workshop-name/&#39;
+5. Update the URL on the cover page as needed.
+
+Optional: Click the Settings ⚙️ in the About section of the repo. Check ✅ &#39;Use your GitHub Pages website&#39;
+
+---
+
+## Introduction
+
+This template uses [remark](https://remarkjs.com/#1) and Go to build and serve slide presentation. Slides are written in Markdown using a couple &#39;formatting rules&#39; and compiled with Go into a static HTML file.
+
+--
+
+### Remark.js:
+- Use `---` to separate slides, `--` to increment a slide
+- Highly customizable with CSS and JavaScript
+- Supports speaker notes (press &#34;P&#34; to toggle in/out)
+- Configurations (e.g. scroll navigation) can be enabled or disabled
+
+Visit the [wiki](https://github.com/gnab/remark/wiki/Markdown) to understand more built-in formating options.
+
+--
+
+### Go code:
+The Go code in this repo extends the basic functionality of Remark.js by automating the slide building process, incorporating a template file, and enabling live-reloading during presentating &amp; development.
+---
+
+## Code Example
+
+```go
+package main
+
+import &#34;fmt&#34;
+
+// a long function that causes the code block to need a scrollbar
+// to demonstrate that code blocks can be scrolled
+func longFunction() {
+    // do nothing for several lines
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+    fmt.Println(&#34;Hello, World!&#34;)
+}
+
+func main() {
+    fmt.Println(&#34;Hello, World!&#34;)
+}
+```
+
+---
+
+## Table Example
+
+Insert a table to display data:
+
+| Feature       | Description                          |
+|---------------|--------------------------------------|
+| Markdown      | Simple syntax for writing slides     |
+| LaTeX         | Support for mathematical expressions |
+| Customization | CSS and JavaScript for styling      |
+
+You can modify table formatting by editing the CSS in the template file.
+
+---
+
+# Slide with Footnote
+
+Some content that deserves a note.&lt;sup&gt;[1]&lt;/sup&gt;
+
+&lt;div class=&#34;footnote&#34;&gt;
+[1] This note stays near the bottom of the slide. &lt;br&gt;
+[2] You&#39;ll need to include a line break between each footnote.
+&lt;/div&gt;
+
+Footnotes will be positioned at the bottom of the slide regardless if they are in-between two text blocks.&lt;sup&gt;[2]&lt;/sup&gt;
+
+---
+
+class: center, middle
+
+# Thank You!
+</textarea>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/remark/0.14.0/remark.min.js"></script>
+  <script>
+    
+    remark.macros.img = function (altText, width) { var url = this; return '<img alt="' +
+      altText + '" src="' + url + '" style="width: ' + width + '" />';
+    };
+    
+    var opts = {
+          ratio: '16:9',
+          navigation: {
+            scroll: true,   
+            touch: true     
+          }
+      };
+    
+    
+    const sourceText = Promise.resolve(document.getElementById('source').textContent);
+    sourceText
+      .then(text => {
+        document.getElementById('source').textContent = text;
+		remark.create(opts);
+		if (new URLSearchParams(window.location.search).has('print-pdf')) {
+		  document.body.classList.add('print-pdf');
+		   
+		  window.workslidesPrintReady = true;
+		}
+      });
+  </script>
+  
+</body>
+</html>
